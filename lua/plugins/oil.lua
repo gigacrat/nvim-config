@@ -142,5 +142,64 @@ return {
         },
       },
     })
+
+    -- "Picker mode": use oil as a throwaway path picker. Launch nvim to browse
+    -- to a file or directory, copy its full path to the system clipboard and
+    -- exit, ready to paste into a shell command or another app.
+    --
+    --   <CR>        enter a directory, or pick the file under the cursor
+    --   <C-y>       pick the directory being viewed
+    --   q / <C-c>   quit without copying
+    --
+    -- Enabled only when OIL_PICKER_MODE=1 (set by the `oilpick` shell wrapper),
+    -- so normal oil usage (e.g. <leader>e) keeps its usual mappings.
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "oil",
+      group = vim.api.nvim_create_augroup("oil_picker_mode", { clear = true }),
+      callback = function(args)
+        if vim.env.OIL_PICKER_MODE ~= "1" then
+          return
+        end
+        local oil = require("oil")
+        local actions = require("oil.actions")
+
+        -- Picks the entry under the cursor, or with use_dir the directory being
+        -- viewed. A directory under the cursor is entered instead of picked, so
+        -- <CR> can drill down to the target.
+        local function copy_path_and_quit(use_dir)
+          local dir = oil.get_current_dir()
+          if not dir then
+            return
+          end
+          local path = dir
+          if not use_dir then
+            local entry = oil.get_cursor_entry()
+            if not entry then
+              return
+            end
+            if entry.type == "directory" then
+              actions.select.callback()
+              return
+            end
+            path = dir .. entry.name
+          end
+          -- Requiring a preceding non-colon keeps roots intact: "/" and "C:\"
+          -- ("C:" alone means the current directory on drive C).
+          path = path:gsub("([^:])[/\\]$", "%1")
+          vim.fn.setreg("+", path)
+          vim.cmd("qa!")
+        end
+
+        local opts = { buffer = args.buf, silent = true }
+        vim.keymap.set("n", "<CR>", function()
+          copy_path_and_quit(false)
+        end, opts)
+        vim.keymap.set("n", "<C-y>", function()
+          copy_path_and_quit(true)
+        end, opts)
+        vim.keymap.set("n", "q", "<cmd>qa!<cr>", opts)
+        vim.keymap.set("n", "<C-c>", "<cmd>qa!<cr>", opts)
+      end,
+    })
   end,
 }
