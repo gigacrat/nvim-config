@@ -12,7 +12,7 @@ M.base_30 = {
 
   -- Foreground Ramp, linear blend from one_bg3 to bright_white, locked at hue 240
   grey            = "#2A6286", -- line numbers, scrollbars
-  grey_fg         = "#4E7C9D", -- comments
+  grey_fg         = "#5886A7", -- comments, lifted off the ramp for contrast
   grey_fg2        = "#7197B2", -- unused placeholder
   light_grey      = "#94B1C6", -- fg (inactive text)
   light_white     = "#B7CCDC", -- fg (normal text)
@@ -36,7 +36,7 @@ M.base_30 = {
   purple          = "#B488FA",
   pink            = "#E576C3",
 
-  dark_purple     = "#4974FF", -- monochromatic shift from nord_blue
+  dark_purple     = "#5882FE", -- functions; monochromatic shift from nord_blue
 
   highlight       = "#FEB001", -- max chroma max brightness yellow via OKLCh
 
