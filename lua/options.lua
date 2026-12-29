@@ -34,7 +34,7 @@ vim.o.scrolljump = -50
 vim.opt.splitright = true -- Open vertical splits on the right
 vim.opt.splitbelow = true -- Open horizontal splits below
 
--- Clipobard
+-- Clipboard
 vim.opt.clipboard = "unnamedplus"
 
 -- UI
