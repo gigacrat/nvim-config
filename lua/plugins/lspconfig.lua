@@ -4,6 +4,7 @@ return {
   dependencies = {
     "williamboman/mason-lspconfig.nvim",
     "nvim-telescope/telescope.nvim",
+    "hrsh7th/cmp-nvim-lsp",
   },
   config = function()
     -- Keybindings when LSP attaches to buffer
@@ -56,8 +57,14 @@ return {
       end,
     })
 
-    -- Capabilities (will be enhanced by nvim-cmp if installed)
-    local capabilities = vim.lsp.protocol.make_client_capabilities()
+    -- Advertise the completion features nvim-cmp adds to every server
+    vim.lsp.config("*", {
+      capabilities = vim.tbl_deep_extend(
+        "force",
+        vim.lsp.protocol.make_client_capabilities(),
+        require("cmp_nvim_lsp").default_capabilities()
+      ),
+    })
 
     -- Server configurations using new vim.lsp.config API
     local servers = {
@@ -82,7 +89,6 @@ return {
 
     -- Setup each server using vim.lsp.config
     for server, config in pairs(servers) do
-      config.capabilities = capabilities
       vim.lsp.config[server] = config
       vim.lsp.enable(server)
     end
