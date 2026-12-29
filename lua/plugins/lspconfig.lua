@@ -84,7 +84,9 @@ return {
       ts_ls = {},
       bashls = {},
       jsonls = {},
-      yamlls = {},
+      -- The default list includes compound filetypes nothing here detects,
+      -- which checkhealth reports as unknown
+      yamlls = { filetypes = { "yaml" } },
     }
 
     -- Setup each server using vim.lsp.config
