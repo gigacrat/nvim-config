@@ -17,7 +17,6 @@ return {
         "jsonls",      -- JSON
         "yamlls",      -- YAML
       },
-      automatic_installation = true,
     })
   end,
 }
