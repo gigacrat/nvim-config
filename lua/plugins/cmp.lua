@@ -3,7 +3,7 @@ return {
   event = { "InsertEnter", "CmdlineEnter" },
   dependencies = {
     -- Snippet engine (required by nvim-cmp)
-    "L3MON4D3/LuaSnip",
+    { "L3MON4D3/LuaSnip", build = "make install_jsregexp" },
     "saadparwaiz1/cmp_luasnip",
 
     -- Completion sources
