@@ -1,5 +1,8 @@
 return {
   "williamboman/mason-lspconfig.nvim",
+  -- setup() enables installed servers, whose configs come from nvim-lspconfig,
+  -- so it must only run as a dependency of that plugin.
+  lazy = true,
   dependencies = {
     "williamboman/mason.nvim",
   },
